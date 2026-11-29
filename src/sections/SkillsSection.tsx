@@ -1,13 +1,15 @@
 import React from 'react';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { skillsData } from '../data/skills';
-import { Code2, Cpu, Wrench, Terminal, Sparkles } from 'lucide-react';
+import { Code2, Cpu, Wrench, Terminal, Sparkles, Binary, ArrowUpRight, Trophy } from 'lucide-react';
+import { CodeforcesIcon } from '../components/ui/Icons';
 
 const SECTOR_ICONS: Record<string, React.FC<{ className?: string }>> = {
   languages: Code2,
   automation: Cpu,
   tools: Wrench,
   other: Terminal,
+  'competitive-programming': Binary,
 };
 
 export const SkillsSection: React.FC = () => {
@@ -31,7 +33,7 @@ export const SkillsSection: React.FC = () => {
         <SectionHeading
           indicator="03 // LOADOUT"
           title="TECHNICAL SKILLS LOADOUT"
-          subtitle="Core programming foundations, visual automation pipelines, developer tooling, and practical engineering skills."
+          subtitle="Core programming foundations, competitive problem-solving, visual automation pipelines, and developer tooling."
         />
 
         {/* Tactical Sub-header Status Bar */}
@@ -39,18 +41,18 @@ export const SkillsSection: React.FC = () => {
           <div className="flex items-center gap-2.5 text-xs font-mono-tactical text-[#A1A1AA]">
             <Sparkles className="w-4 h-4 text-[#FF4655] shrink-0" />
             <span className="text-[#F5F5F5] font-bold">TACTICAL ARSENAL:</span>
-            <span>Accurate, hands-on proficiencies focused on Python scripting, webhook workflows, and modern web interfaces.</span>
+            <span>Hands-on proficiencies focused on DSA problem-solving, Python scripting, webhook workflows, and modern web interfaces.</span>
           </div>
           <span className="text-[11px] font-mono-tactical text-[#FF4655] px-2.5 py-0.5 bg-[#1B1B22] border border-[#303038] clip-badge uppercase">
             STATUS // COMBAT READY
           </span>
         </div>
 
-        {/* 4 Categorized Sectors: 2x2 Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Categorized Sectors Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           {skillsData.map((category) => {
             const SectorIcon = SECTOR_ICONS[category.id] || Code2;
-            const isLanguages = category.id === 'languages';
+            const isHighlightSector = category.id === 'languages' || category.id === 'competitive-programming';
 
             return (
               <div
@@ -77,12 +79,12 @@ export const SkillsSection: React.FC = () => {
                   </h3>
 
                   {/* Skills List */}
-                  <div className={isLanguages ? "space-y-4" : "space-y-3"}>
+                  <div className={isHighlightSector ? "space-y-4" : "space-y-3"}>
                     {category.skills.map((skill) => (
                       <div
                         key={skill.name}
                         className={`p-4 bg-[#1B1B22] border border-[#303038] hover:border-[#FF4655] clip-badge transition-all duration-200 group/item hover:translate-x-1 shadow-sm ${
-                          isLanguages ? "border-l-2 border-l-[#FF4655]/60 hover:border-l-[#FF4655]" : ""
+                          isHighlightSector ? "border-l-2 border-l-[#FF4655]/60 hover:border-l-[#FF4655]" : ""
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -118,6 +120,60 @@ export const SkillsSection: React.FC = () => {
             );
           })}
         </div>
+
+        {/* Distinctive Codeforces Profile Card */}
+        <div className="relative p-6 sm:p-8 bg-[#141419] border-2 border-[#303038] hover:border-[#FF4655] transition-all duration-300 clip-chamfer shadow-[0_0_25px_rgba(0,0,0,0.4)] group overflow-hidden">
+          {/* Subtle animated bracket / code background watermark */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-6 -bottom-6 font-mono text-8xl md:text-9xl text-white/[0.02] select-none font-bold"
+          >
+            {`{ }`}
+          </div>
+
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            
+            {/* Left: Codeforces Brand & Identity */}
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="p-3.5 bg-[#1B1B22] border border-[#303038] clip-badge shrink-0 group-hover:border-[#FF4655]/60 transition-colors shadow-inner">
+                <CodeforcesIcon className="w-8 h-8" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+                    COMPETITIVE PROFILE // CODEFORCES
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#10B981]/10 border border-[#10B981]/30 text-[10px] font-mono-tactical text-[#10B981] clip-badge">
+                    <Trophy className="w-3 h-3" />
+                    <span>ACTIVE</span>
+                  </span>
+                </div>
+                <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wider text-[#F5F5F5] group-hover:text-[#FF4655] transition-colors flex items-center gap-2">
+                  <span>deepsabhadiya</span>
+                  <span className="text-xs font-mono-tactical font-normal text-[#71717A] lowercase">@ codeforces</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-[#A1A1AA] font-light max-w-xl leading-relaxed">
+                  Practicing algorithmic problem-solving and strengthening my DSA fundamentals through competitive programming.
+                </p>
+              </div>
+            </div>
+
+            {/* Right: CTA Link */}
+            <div className="shrink-0 flex items-center">
+              <a
+                href="https://codeforces.com/profile/deepsabhadiya"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#FF4655] hover:bg-[#E03B49] text-white font-display font-bold text-sm tracking-wider uppercase clip-btn transition-all duration-200 shadow-[0_0_20px_rgba(255,70,85,0.3)] hover:shadow-[0_0_30px_rgba(255,70,85,0.5)] group/link"
+              >
+                <span>VIEW CODEFORCES PROFILE</span>
+                <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+              </a>
+            </div>
+
+          </div>
+        </div>
+
       </div>
     </section>
   );

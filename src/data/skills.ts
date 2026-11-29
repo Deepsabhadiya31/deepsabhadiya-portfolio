@@ -169,4 +169,46 @@ export const skillsData: SkillCategory[] = [
       },
     ],
   },
+  {
+    id: "competitive-programming",
+    title: "SECTOR // 05 — COMPETITIVE PROGRAMMING",
+    subtitle: "SECTOR // 05 · DSA & PROBLEM SOLVING",
+    skills: [
+      {
+        name: "Data Structures & Algorithms",
+        category: "competitive-programming",
+        description:
+          "Actively implementing and practicing core data structures (arrays, trees, graphs, heaps) and classic algorithms (sorting, searching, DP, BFS/DFS).",
+        tag: "CORE FOUNDATION",
+      },
+      {
+        name: "Competitive Programming",
+        category: "competitive-programming",
+        description:
+          "Solving time-constrained algorithmic challenges on Codeforces, analyzing edge cases, and optimizing time and space complexity.",
+        tag: "CONTEST PRACTICE",
+      },
+      {
+        name: "Problem Solving",
+        category: "competitive-programming",
+        description:
+          "Breaking down complex challenge statements into structured sub-problems and developing robust, step-by-step solutions.",
+        tag: "ANALYTICAL REASONING",
+      },
+      {
+        name: "Algorithmic Thinking",
+        category: "competitive-programming",
+        description:
+          "Designing efficient logic, identifying mathematical patterns, and selecting appropriate algorithmic paradigms (greedy, two-pointer, recursion).",
+        tag: "LOGICAL PARADIGMS",
+      },
+      {
+        name: "Python for Problem Solving",
+        category: "competitive-programming",
+        description:
+          "Utilizing Python's standard library (collections, bisect, itertools, heapq) for concise and performant algorithmic implementations.",
+        tag: "LANGUAGE UTILITIES",
+      },
+    ],
+  },
 ];
