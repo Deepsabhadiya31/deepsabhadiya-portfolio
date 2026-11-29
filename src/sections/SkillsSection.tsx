@@ -49,7 +49,7 @@ export const SkillsSection: React.FC = () => {
         </div>
 
         {/* Categorized Sectors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {skillsData.map((category) => {
             const SectorIcon = SECTOR_ICONS[category.id] || Code2;
             const isHighlightSector = category.id === 'languages' || category.id === 'competitive-programming';
@@ -119,56 +119,89 @@ export const SkillsSection: React.FC = () => {
               </div>
             );
           })}
-        </div>
 
-        {/* Distinctive Codeforces Profile Card */}
-        <div className="relative p-6 sm:p-8 bg-[#141419] border-2 border-[#303038] hover:border-[#FF4655] transition-all duration-300 clip-chamfer shadow-[0_0_25px_rgba(0,0,0,0.4)] group overflow-hidden">
-          {/* Subtle animated bracket / code background watermark */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-6 -bottom-6 font-mono text-8xl md:text-9xl text-white/[0.02] select-none font-bold"
-          >
-            {`{ }`}
-          </div>
+          {/* Distinctive Codeforces Profile Dossier Card (Fills the 6th Grid Slot) */}
+          <div className="relative p-6 md:p-8 bg-[#141419] border-2 border-[#303038] hover:border-[#FF4655] transition-all duration-300 clip-chamfer shadow-[0_0_25px_rgba(0,0,0,0.4)] group overflow-hidden flex flex-col justify-between">
+            {/* Subtle animated bracket / code background watermark */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-6 -bottom-6 font-mono text-8xl md:text-9xl text-white/[0.02] select-none font-bold"
+            >
+              {`{ }`}
+            </div>
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            
-            {/* Left: Codeforces Brand & Identity */}
-            <div className="flex items-start sm:items-center gap-4">
-              <div className="p-3.5 bg-[#1B1B22] border border-[#303038] clip-badge shrink-0 group-hover:border-[#FF4655]/60 transition-colors shadow-inner">
-                <CodeforcesIcon className="w-8 h-8" />
-              </div>
-              <div className="space-y-1">
+            <div className="relative z-10">
+              {/* Category Tactical Header */}
+              <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono-tactical text-[#FF4655] tracking-widest uppercase">
-                    COMPETITIVE PROFILE // CODEFORCES
-                  </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#10B981]/10 border border-[#10B981]/30 text-[10px] font-mono-tactical text-[#10B981] clip-badge">
-                    <Trophy className="w-3 h-3" />
-                    <span>ACTIVE</span>
+                  <Trophy className="w-4 h-4 text-[#FF4655]" />
+                  <span className="text-[11px] font-mono-tactical text-[#FF4655] tracking-widest uppercase">
+                    SECTOR // 05 · LIVE ARENA
                   </span>
                 </div>
-                <h3 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-wider text-[#F5F5F5] group-hover:text-[#FF4655] transition-colors flex items-center gap-2">
-                  <span>deepsabhadiya</span>
-                  <span className="text-xs font-mono-tactical font-normal text-[#71717A] lowercase">@ codeforces</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-[#A1A1AA] font-light max-w-xl leading-relaxed">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#10B981]/10 border border-[#10B981]/30 text-[10px] font-mono-tactical text-[#10B981] clip-badge font-bold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-ping" />
+                  ACTIVE CONTESTANT
+                </span>
+              </div>
+
+              {/* Exact Sector Title */}
+              <h3 className="font-display font-black text-2xl uppercase tracking-wider text-[#F5F5F5] group-hover:text-[#FF4655] transition-colors mb-6 border-b border-[#303038]/60 pb-3">
+                COMPETITIVE ARENA // CODEFORCES
+              </h3>
+
+              {/* Codeforces Main Profile Box */}
+              <div className="p-5 bg-[#1B1B22] border border-[#303038] group-hover:border-[#FF4655]/60 clip-badge transition-colors shadow-inner space-y-4 mb-4">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 bg-[#0B0B0F] border border-[#303038] clip-badge shrink-0 shadow-sm">
+                    <CodeforcesIcon className="w-8 h-8" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-mono-tactical text-[#71717A] uppercase block">
+                      OFFICIAL CONTEST HANDLE
+                    </span>
+                    <h4 className="font-display font-black text-2xl uppercase text-[#F5F5F5] group-hover:text-[#FF4655] transition-colors leading-tight">
+                      deepsabhadiya
+                    </h4>
+                    <span className="text-xs font-mono-tactical text-[#FF4655]">
+                      codeforces.com/profile/deepsabhadiya
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#A1A1AA] font-light leading-relaxed pl-3 border-l-2 border-l-[#FF4655]">
                   Practicing algorithmic problem-solving and strengthening my DSA fundamentals through competitive programming.
                 </p>
               </div>
+
+              {/* Highlight Focus Badges */}
+              <div className="grid grid-cols-2 gap-2 text-xs font-mono-tactical">
+                <div className="p-2.5 bg-[#1B1B22] border border-[#303038] clip-badge">
+                  <span className="text-[10px] text-[#71717A] block uppercase">Platform</span>
+                  <span className="text-[#F5F5F5] font-bold">Codeforces</span>
+                </div>
+                <div className="p-2.5 bg-[#1B1B22] border border-[#303038] clip-badge">
+                  <span className="text-[10px] text-[#71717A] block uppercase">Discipline</span>
+                  <span className="text-[#10B981] font-bold">Contest DSA</span>
+                </div>
+              </div>
             </div>
 
-            {/* Right: CTA Link */}
-            <div className="shrink-0 flex items-center">
+            {/* Bottom CTA Button & Tactical Footer */}
+            <div className="pt-6 mt-6 border-t border-[#303038]/60 relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <a
                 href="https://codeforces.com/profile/deepsabhadiya"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#FF4655] hover:bg-[#E03B49] text-white font-display font-bold text-sm tracking-wider uppercase clip-btn transition-all duration-200 shadow-[0_0_20px_rgba(255,70,85,0.3)] hover:shadow-[0_0_30px_rgba(255,70,85,0.5)] group/link"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-[#FF4655] hover:bg-[#E03B49] text-white font-display font-bold text-sm tracking-wider uppercase clip-btn transition-all duration-200 shadow-[0_0_20px_rgba(255,70,85,0.3)] hover:shadow-[0_0_30px_rgba(255,70,85,0.5)] group/link"
               >
                 <span>VIEW CODEFORCES PROFILE</span>
                 <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
               </a>
+
+              <span className="text-[10px] font-mono-tactical text-[#71717A] self-center sm:self-auto">
+                EXTERNAL VERIFICATION // LIVE
+              </span>
             </div>
 
           </div>
