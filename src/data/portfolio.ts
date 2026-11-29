@@ -3,7 +3,7 @@ import type { PortfolioProfile } from '../types/portfolio';
 export const portfolioData: PortfolioProfile = {
   name: "Deep Sabhadiya",
   callsign: "AGENT // DS-01",
-  role: "AI & Software Engineer · Open Source Contributor",
+  role: "Open Source Contributor",
   headline: "BUILDING DIGITAL EXPERIENCES THAT MATTER.",
   bio: "I am a first-year undergraduate student at Newton School of Technology, pursuing a Bachelor of Technology in Artificial Intelligence and Machine Learning. I build practical web, AI, and automation projects with an emphasis on strong computer science foundations and open-source contributions.",
   avatarUrl: "/images/profile.webp",
